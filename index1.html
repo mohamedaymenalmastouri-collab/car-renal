@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Portal — Car Rental</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style1.css" />
+</head>
+
+<body>
+
+  <!-- ══ HERO ═══════════════════════════════════════════ -->
+  <section class="hero">
+    <p class="hero-eyebrow">Premium Fleet · Agent Portal</p>
+    <h1>Drive <span>Bold.</span><br>Rent <span>Fast.</span></h1>
+    <p class="hero-sub">Access the full rental management suite. Manage bookings, clients, and vehicles from one place.</p>
+    <button class="btn-primary" id="openModal">
+      Get Started
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </button>
+  </section>
+
+  <!-- ══ MODAL ══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="portalModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModal" aria-label="Close">✕</button>
+      <h2>Agent Portal</h2>
+      <p>Select an option to continue</p>
+      <div class="modal-actions">
+        <button class="modal-btn login" id="openLogin">Log In</button>
+        <button class="modal-btn signup" id="openSignup">Sign Up</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ LOGIN SIDE PANEL (slides from LEFT) ══════════════ -->
+  <aside class="login-panel" id="loginPanel" role="dialog" aria-modal="true" aria-label="Log In">
+    <div class="panel-bar"></div>
+    <div class="panel-inner">
+      <div class="panel-header">
+        <div class="panel-title-block">
+          <small>Welcome Back</small>
+          <h2>Log In</h2>
+        </div>
+        <button class="panel-close" id="closeLogin" aria-label="Close">✕</button>
+      </div>
+
+      <form class="signup-form" id="loginForm" action="login.php" method="POST" novalidate>
+
+        <div class="field-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" name="username" placeholder="Username" required />
+        </div>
+
+        <div class="field-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password" placeholder="Your password" required />
+        </div>
+
+        <div class="msg" id="loginMsg"></div>
+
+        <button class="submit-btn" type="submit" style="background:#f8741b">Log In →</button>
+
+        <p class="panel-footer">
+          Don't have an account? <a href="#" id="switchToSignup">Sign Up</a>
+        </p>
+
+      </form>
+    </div>
+  </aside>
+
+  <!-- ══ SHARED PANEL BACKDROP ══════════════════════════ -->
+  <div class="panel-backdrop" id="panelBackdrop"></div>
+
+  <!-- ══ SIGNUP SIDE PANEL ══════════════════════════════ -->
+  <aside class="signup-panel" id="signupPanel" role="dialog" aria-modal="true" aria-label="Sign Up">
+    <div class="panel-bar"></div>
+    <div class="panel-inner">
+      <div class="panel-header">
+        <div class="panel-title-block">
+          <small>Create Account</small>
+          <h2>Sign Up</h2>
+        </div>
+        <button class="panel-close" id="closeSignup" aria-label="Close">✕</button>
+      </div>
+
+      <form class="signup-form" id="signupForm" action="signup.php" method="POST" novalidate>
+
+        <div class="field-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Username" required />
+        </div>
+
+        <div class="field-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Your email address" required />
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="Phone number" required />
+          </div>
+          <div class="field-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="date" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Min. 8 characters" required />
+        </div>
+
+        <div class="field-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repeat password" required />
+        </div>
+
+        <div class="msg" id="formMsg"></div>
+
+        <button class="submit-btn" type="submit">Create Account →</button>
+
+       <p class="panel-footer">
+          Already have an account? <a href="#" id="switchToLogin">Log In</a>
+        </p>
+
+      </form>
+    </div>
+  </aside>
+  <script>
+    // ── Element refs ──────────────────────────────────
+    const openModalBtn   = document.getElementById('openModal');
+    const closeModalBtn  = document.getElementById('closeModal');
+    const modal          = document.getElementById('portalModal');
+
+    const openSignupBtn  = document.getElementById('openSignup');
+    const signupPanel    = document.getElementById('signupPanel');
+    const closeSignupBtn = document.getElementById('closeSignup');
+
+    const openLoginBtn   = document.getElementById('openLogin');
+    const loginPanel     = document.getElementById('loginPanel');
+    const closeLoginBtn  = document.getElementById('closeLogin');
+    const switchToSignup = document.getElementById('switchToSignup');
+    const switchToLogin  = document.getElementById('switchToLogin');
+
+    const backdrop       = document.getElementById('panelBackdrop');
+    const signupForm     = document.getElementById('signupForm');
+    const formMsg        = document.getElementById('formMsg');
+    const loginForm      = document.getElementById('loginForm');
+    const loginMsg       = document.getElementById('loginMsg');
+
+    // ── Modal ─────────────────────────────────────────
+    openModalBtn.addEventListener('click', () => modal.classList.add('open'));
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    function closeModal() { modal.classList.remove('open'); }
+
+    // ── Open Login panel (from LEFT) ──────────────────
+    openLoginBtn.addEventListener('click', () => {
+      closeModal();
+      setTimeout(() => {
+        loginPanel.classList.add('open');
+        backdrop.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }, 180);
+    });
+
+    function closeLoginPanel() {
+      loginPanel.classList.remove('open');
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    closeLoginBtn.addEventListener('click', closeLoginPanel);
+
+    // ── Open Signup panel (from RIGHT) ────────────────
+    openSignupBtn.addEventListener('click', () => {
+      closeModal();
+      setTimeout(() => {
+        signupPanel.classList.add('open');
+        backdrop.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }, 180);
+    });
+
+    function closeSignup() {
+      signupPanel.classList.remove('open');
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    closeSignupBtn.addEventListener('click', closeSignup);
+
+    // ── Switch: Login → Signup ─────────────────────────
+    switchToSignup.addEventListener('click', e => {
+      e.preventDefault();
+      closeLoginPanel();
+      setTimeout(() => {
+        signupPanel.classList.add('open');
+        backdrop.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }, 320);
+    });
+
+    switchToLogin.addEventListener('click', e => {
+      e.preventDefault();
+      closeSignup();
+      setTimeout(() => {
+        loginPanel.classList.add('open');
+        backdrop.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }, 320);
+    });
+
+    // ── Backdrop closes whichever panel is open ────────
+    backdrop.addEventListener('click', () => {
+      closeLoginPanel();
+      closeSignup();
+    });
+
+    // ── Signup form validation ─────────────────────────
+    signupForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const pw  = document.getElementById('password').value;
+      const cpw = document.getElementById('confirmPassword').value;
+      if (pw.length < 8) { showMsg(formMsg, 'Password must be at least 8 characters.', 'error'); return; }
+      if (pw !== cpw)    { showMsg(formMsg, 'Passwords do not match.', 'error'); return; }
+      showMsg(formMsg, 'Account created successfully! Redirecting…', 'success');
+      // signupForm.submit();
+    });
+
+    // ── Login form validation ──────────────────────────
+    loginForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const u = document.getElementById('loginUsername').value.trim();
+      const p = document.getElementById('loginPassword').value;
+      if (!u || !p) { showMsg(loginMsg, 'Please fill in all fields.', 'error'); return; }
+      showMsg(loginMsg, 'Logging in…', 'success');
+      // loginForm.submit();
+    });
+
+    function showMsg(el, text, type) {
+      el.textContent   = text;
+      el.className     = 'msg ' + type;
+      el.style.display = 'block';
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,365 @@
+ *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --red:    #df641c;
+      --red2:   #c0392b;
+      --dark:   #111;
+      --white:  #ffffff;
+      --glass:  rgba(255,255,255,0.08);
+      --panel-w: min(480px, 100vw);
+    }
+
+    /* ── BASE ─────────────────────────────────────────── */
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: url('thus.jpg') center / cover fixed no-repeat;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* dark vignette over photo */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background: linear-gradient(135deg,
+        rgba(0,0,0,.55) 0%,
+        rgba(0,0,0,.3)  60%,
+        rgba(0,0,0,.6)  100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── HERO ─────────────────────────────────────────── */
+    .hero {
+      position: relative; z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 2rem;
+      gap: 2.5rem;
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: .85rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 10vw, 8rem);
+      line-height: .95;
+      color: var(--white);
+      text-shadow: 0 4px 40px rgba(0,0,0,.5);
+      letter-spacing: .03em;
+    }
+
+    .hero h1 span {
+      color: var(--red);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,.65);
+      max-width: 360px;
+      line-height: 1.6;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .85rem 2.4rem;
+      background: var(--white);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: .04em;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--red); color: var(--white); transform: translateY(-2px); }
+    .btn-primary svg { transition: transform .2s; }
+    .btn-primary:hover svg { transform: translateX(4px); }
+
+    /* ── MODAL ────────────────────────────────────────── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.6);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: rgba(20,20,20,.97);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      width: min(420px, 100%);
+      text-align: center;
+      position: relative;
+      animation: modalIn .3s cubic-bezier(.25,.8,.25,1) both;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(24px) scale(.97); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .modal-close {
+      position: absolute; top: 14px; right: 16px;
+      background: none; border: none; color: rgba(255,255,255,.45);
+      font-size: 1.5rem; cursor: pointer; line-height: 1;
+      transition: color .2s;
+    }
+    .modal-close:hover { color: var(--white); }
+
+    .modal-box h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: var(--white);
+      letter-spacing: .06em;
+      margin-bottom: .4rem;
+    }
+
+    .modal-box p {
+      color: rgba(255,255,255,.5);
+      font-size: .9rem;
+      margin-bottom: 2rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .modal-btn {
+      flex: 1;
+      min-width: 130px;
+      padding: .9rem 1.2rem;
+      border-radius: 6px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .modal-btn.login {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.2);
+      color: var(--white);
+    }
+    .modal-btn.login:hover { background: rgba(255,255,255,.18); transform: translateY(-2px); }
+
+    .modal-btn.signup {
+      background: var(--red);
+      border: 1px solid transparent;
+      color: var(--white);
+    }
+    .modal-btn.signup:hover { background: var(--red2); transform: translateY(-2px); }
+
+    /* ── SIGNUP SIDE PANEL ────────────────────────────── */
+    .signup-panel {
+      position: fixed;
+      top: 0; right: 0;
+      width: var(--panel-w);
+      height: 100vh;
+      background: #0e0e0e;
+      border-left: 1px solid rgba(255,255,255,.1);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform .5s cubic-bezier(.77,0,.175,1);
+      box-shadow: -20px 0 60px rgba(0,0,0,.5);
+    }
+
+    .signup-panel.open {
+      transform: translateX(0);
+    }
+
+    /* colored accent bar at top */
+    .panel-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--red), #ff9248);
+      flex-shrink: 0;
+    }
+
+    .panel-inner {
+      padding: 2.5rem 2.2rem 3rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2.5rem;
+    }
+
+    .panel-title-block small {
+      display: block;
+      font-size: .75rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: .3rem;
+    }
+
+    .panel-title-block h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.6rem;
+      color: var(--white);
+      letter-spacing: .05em;
+    }
+
+    .panel-close {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.6);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s, color .2s;
+      flex-shrink: 0;
+    }
+    .panel-close:hover { background: rgba(255,255,255,.16); color: var(--white); }
+
+    /* ── FORM ─────────────────────────────────────────── */
+    .signup-form { display: flex; flex-direction: column; gap: 1.1rem; flex: 1; }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: .35rem;
+    }
+
+    .field-group label {
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgb(255, 255, 255);
+    }
+
+    .field-group input {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 6px;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      padding: .75rem 1rem;
+      outline: none;
+      transition: border-color .2s, background .2s;
+      width: 100%;
+    }
+    .field-group input:focus {
+      border-color: var(--red);
+      background: rgba(255,255,255,.09);
+    }
+    .field-group input::placeholder { color: rgba(255,255,255,.2); }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1) brightness(1.5);
+      cursor: pointer;
+    }
+
+    /* two-column row */
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .submit-btn {
+      margin-top: .5rem;
+      width: 100%;
+      padding: 1rem;
+      background: var(--red);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: .05em;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .submit-btn:hover { background: var(--red2); transform: translateY(-2px); }
+
+    .panel-footer {
+      text-align: center;
+      margin-top: 1.4rem;
+      font-size: .85rem;
+      color: rgba(255,255,255,.35);
+    }
+    .panel-footer a {
+      color: var(--red);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .panel-footer a:hover { text-decoration: underline; }
+
+    /* ── LOGIN SIDE PANEL (slides from LEFT) ─────────── */
+    .login-panel {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--panel-w);
+      height: 100vh;
+      background: #0e0e0e;
+      border-right: 1px solid rgba(255,255,255,.1);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform .5s cubic-bezier(.77,0,.175,1);
+      box-shadow: 20px 0 60px rgba(0,0,0,.5);
+    }
+    .login-panel.open { transform: translateX(0); }
+
+    /* accent bar — orange# tint to distinguish from signup */
+    .login-panel .panel-bar {
+      background: linear-gradient(90deg, #df641c, #ff9248);
+    }
+
+    /* ── PANEL BACKDROP ───────────────────────────────── */
+    .panel-backdrop {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 190;
+    }
+    .panel-backdrop.open { display: block; }
+
+    /* ── FEEDBACK MESSAGES ────────────────────────────── */
+    .msg { display: none; padding: .65rem 1rem; border-radius: 5px; font-size: .875rem; margin-top: -.3rem; }
+    .msg.error   { background: rgba(192,57,43,.2); color: #e87c7c; border: 1px solid rgba(192,57,43,.4); }
+    .msg.success { background: rgba(39,174,96,.2); color: #7de8a8; border: 1px solid rgba(39,174,96,.3); }
+
+    /* responsive */
+    @media (max-width: 540px) {
+      .field-row { grid-template-columns: 1fr; }
+    }

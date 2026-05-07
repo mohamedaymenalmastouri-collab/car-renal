@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — Car Rental</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="dashboard.css"/>
+</head>
+<body>
+<div class="app">
+
+  <!-- ══ SIDEBAR ═══════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+      </div>
+      <div>
+        <div class="logo-text">CarRental</div>
+        <div class="logo-sub">Agent Portal</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-label">Main</div>
+        <div class="nav-item active" data-section="dashboard">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+          Dashboard
+        </div>
+        <div class="nav-item" data-section="bookings">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+          Bookings
+          <span class="nav-badge">3</span>
+        </div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Fleet</div>
+        <div class="nav-item" data-section="cars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+          Cars
+        </div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">People</div>
+        <div class="nav-item" data-section="customers">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          Customers
+        </div>
+        <div class="nav-item" data-section="agents">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          Agents
+        </div>
+        <div class="nav-item" data-section="departments">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+          Departments
+        </div>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="agent-card">
+        <div class="agent-avatar" id="agentInitial">S</div>
+        <div>
+          <div class="agent-name" id="agentName">Sarah Ops</div>
+          <div class="agent-role">Operations</div>
+        </div>
+        <button class="logout-btn" onclick="window.location.href='index1.html'" title="Logout">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══ MAIN ═══════════════════════════════════════════ -->
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+        <span class="topbar-subtitle" id="topbarSub">Welcome back</span>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" placeholder="Search anything…"/>
+        </div>
+        <div class="notif-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          <div class="notif-dot"></div>
+        </div>
+        <div class="topbar-date" id="topbarDate"></div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ══ DASHBOARD SECTION ══════════════════════════ -->
+      <section class="section active" id="section-dashboard">
+
+        <div class="stats-grid">
+          <div class="stat-card orange">
+            <div class="stat-icon orange">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99z"/></svg>
+            </div>
+            <div class="stat-value">10</div>
+            <div class="stat-label">Total Cars</div>
+            <div class="stat-delta up">↑ 8 available now</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon green">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+            </div>
+            <div class="stat-value">8</div>
+            <div class="stat-label">Customers</div>
+            <div class="stat-delta up">↑ 2 new this month</div>
+          </div>
+          <div class="stat-card blue">
+            <div class="stat-icon blue">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+            </div>
+            <div class="stat-value">8</div>
+            <div class="stat-label">Bookings</div>
+            <div class="stat-delta up">↑ 3 active</div>
+          </div>
+          <div class="stat-card red">
+            <div class="stat-icon red">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+            </div>
+            <div class="stat-value">$2,741</div>
+            <div class="stat-label">Total Revenue</div>
+            <div class="stat-delta up">↑ 12% vs last month</div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Monthly Revenue</div>
+                <div class="card-sub">Last 6 months — USD</div>
+              </div>
+            </div>
+            <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Bookings by Status</div>
+                <div class="card-sub">Current breakdown</div>
+              </div>
+            </div>
+            <div class="chart-wrap"><canvas id="statusChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="bottom-grid">
+          <div class="table-card">
+            <div class="table-header">
+              <div>
+                <div class="card-title">Recent Bookings</div>
+                <div class="card-sub">Latest 5 entries</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="switchSection('bookings')">View All</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Customer</th><th>Car</th><th>Dates</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Aisha Rahman</td><td>Mercedes E-Class</td><td class="td-muted">May 6–8</td><td><span class="badge badge-blue">Active</span></td></tr>
+                  <tr><td>Sophie Dubois</td><td>Honda Civic</td><td class="td-muted">May 1–3</td><td><span class="badge badge-orange">Confirmed</span></td></tr>
+                  <tr><td>Carlos Mendez</td><td>Toyota RAV4</td><td class="td-muted">May 5–10</td><td><span class="badge badge-orange">Confirmed</span></td></tr>
+                  <tr><td>Patrick Murphy</td><td>Ford Transit</td><td class="td-muted">May 8–12</td><td><span class="badge badge-yellow">Pending</span></td></tr>
+                  <tr><td>Yuki Tanaka</td><td>VW Transporter</td><td class="td-muted">May 15–20</td><td><span class="badge badge-yellow">Pending</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="table-header">
+              <div>
+                <div class="card-title">Available Cars</div>
+                <div class="card-sub">Ready for booking</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="switchSection('cars')">View All</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Vehicle</th><th>Category</th><th>Rate/Day</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Toyota Corolla</td><td class="td-muted">Economy</td><td>$45</td><td><span class="avail-dot green"></span>Available</td></tr>
+                  <tr><td>Honda Civic</td><td class="td-muted">Economy</td><td>$48</td><td><span class="avail-dot green"></span>Available</td></tr>
+                  <tr><td>Ford Mustang</td><td class="td-muted">Standard</td><td>$95</td><td><span class="avail-dot green"></span>Available</td></tr>
+                  <tr><td>BMW X5</td><td class="td-muted">SUV</td><td>$140</td><td><span class="avail-dot green"></span>Available</td></tr>
+                  <tr><td>Chevrolet Malibu</td><td class="td-muted">Standard</td><td>$70</td><td><span class="avail-dot red"></span>Rented</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ══ BOOKINGS SECTION ═══════════════════════════ -->
+      <section class="section" id="section-bookings">
+        <div class="page-head">
+          <div>
+            <h2>Bookings</h2>
+            <p>All rental bookings and their current status</p>
+          </div>
+          <button class="btn btn-primary">+ New Booking</button>
+        </div>
+        <div class="filter-bar">
+          <select class="filter-select"><option>All Statuses</option><option>Pending</option><option>Confirmed</option><option>Active</option><option>Completed</option><option>Cancelled</option></select>
+          <select class="filter-select"><option>All Agents</option><option>Sarah Ops</option><option>John Sales</option><option>Linda CS</option><option>Mike Log</option><option>Emma Ops2</option></select>
+        </div>
+        <div class="table-card">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Customer</th><th>Car</th><th>Agent</th><th>Start</th><th>End</th><th>Total</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td class="td-muted">#001</td><td>James Carter</td><td>Toyota Corolla</td><td class="td-muted">Sarah Ops</td><td class="td-muted">Apr 1</td><td class="td-muted">Apr 5</td><td>$180</td><td><span class="badge badge-green">Completed</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+                <tr><td class="td-muted">#002</td><td>Maria Gonzalez</td><td>Ford Mustang</td><td class="td-muted">John Sales</td><td class="td-muted">Apr 10</td><td class="td-muted">Apr 14</td><td>$380</td><td><span class="badge badge-green">Completed</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+                <tr><td class="td-muted">#003</td><td>David Kim</td><td>BMW X5</td><td class="td-muted">Linda CS</td><td class="td-muted">Apr 20</td><td class="td-muted">Apr 25</td><td>$700</td><td><span class="badge badge-green">Completed</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+                <tr><td class="td-muted">#004</td><td>Sophie Dubois</td><td>Honda Civic</td><td class="td-muted">Sarah Ops</td><td class="td-muted">May 1</td><td class="td-muted">May 3</td><td>$96</td><td><span class="badge badge-orange">Confirmed</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+                <tr><td class="td-muted">#005</td><td>Carlos Mendez</td><td>Toyota RAV4</td><td class="td-muted">John Sales</td><td class="td-muted">May 5</td><td class="td-muted">May 10</td><td>$550</td><td><span class="badge badge-orange">Confirmed</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+                <tr><td class="td-muted">#006</td><td>Aisha Rahman</td><td>Mercedes E-Class</td><td class="td-muted">Linda CS</td><td class="td-muted">May 6</td><td class="td-muted">May 8</td><td>$400</td><td><span class="badge badge-blue">Active</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+                <tr><td class="td-muted">#007</td><td>Patrick Murphy</td><td>Ford Transit</td><td class="td-muted">Mike Log</td><td class="td-muted">May 8</td><td class="td-muted">May 12</td><td>$360</td><td><span class="badge badge-yellow">Pending</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+                <tr><td class="td-muted">#008</td><td>Yuki Tanaka</td><td>VW Transporter</td><td class="td-muted">Emma Ops2</td><td class="td-muted">May 15</td><td class="td-muted">May 20</td><td>$475</td><td><span class="badge badge-yellow">Pending</span></td><td><button class="btn btn-ghost btn-sm">View</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ CARS SECTION ═══════════════════════════════ -->
+      <section class="section" id="section-cars">
+        <div class="page-head">
+          <div><h2>Fleet</h2><p>All vehicles — availability and conditions</p></div>
+          <button class="btn btn-primary">+ Add Car</button>
+        </div>
+        <div class="filter-bar">
+          <select class="filter-select"><option>All Categories</option><option>Economy</option><option>Standard</option><option>SUV</option><option>Luxury</option><option>Van</option></select>
+          <select class="filter-select"><option>All Statuses</option><option>Available</option><option>Rented</option></select>
+        </div>
+        <div class="cars-grid">
+          <div class="car-card"><div class="car-card-head"><div><div class="car-make">Toyota Corolla</div><div class="car-model">2021 · White</div></div><span class="car-plate">TN-1001</span></div><span class="badge badge-green"><span class="avail-dot green"></span>Available</span><div class="car-meta"><div class="car-meta-item"><label>Category</label><span>Economy</span></div><div class="car-meta-item"><label>Mileage</label><span>32,000 km</span></div><div class="car-meta-item"><label>Department</label><span>Operations</span></div><div class="car-meta-item"><label>Condition</label><span>Good</span></div></div><div class="car-rate"><div><div class="car-rate-val">$45</div><div class="car-rate-label">per day</div></div><button class="btn btn-ghost btn-sm">Details</button></div></div>
+
+          <div class="car-card"><div class="car-card-head"><div><div class="car-make">Honda Civic</div><div class="car-model">2022 · Silver</div></div><span class="car-plate">TN-1002</span></div><span class="badge badge-green"><span class="avail-dot green"></span>Available</span><div class="car-meta"><div class="car-meta-item"><label>Category</label><span>Economy</span></div><div class="car-meta-item"><label>Mileage</label><span>18,500 km</span></div><div class="car-meta-item"><label>Department</label><span>Operations</span></div><div class="car-meta-item"><label>Condition</label><span>Excellent</span></div></div><div class="car-rate"><div><div class="car-rate-val">$48</div><div class="car-rate-label">per day</div></div><button class="btn btn-ghost btn-sm">Details</button></div></div>
+
+          <div class="car-card"><div class="car-card-head"><div><div class="car-make">Ford Mustang</div><div class="car-model">2023 · Red</div></div><span class="car-plate">TN-1003</span></div><span class="badge badge-green"><span class="avail-dot green"></span>Available</span><div class="car-meta"><div class="car-meta-item"><label>Category</label><span>Standard</span></div><div class="car-meta-item"><label>Mileage</label><span>5,200 km</span></div><div class="car-meta-item"><label>Department</label><span>Sales</span></div><div class="car-meta-item"><label>Condition</label><span>Excellent</span></div></div><div class="car-rate"><div><div class="car-rate-val">$95</div><div class="car-rate-label">per day</div></div><button class="btn btn-ghost btn-sm">Details</button></div></div>
+
+          <div class="car-card"><div class="car-card-head"><div><div class="car-make">Chevrolet Malibu</div><div class="car-model">2021 · Black</div></div><span class="car-plate">TN-1004</span></div><span class="badge badge-red"><span class="avail-dot red"></span>Rented</span><div class="car-meta"><div class="car-meta-item"><label>Category</label><span>Standard</span></div><div class="car-meta-item"><label>Mileage</label><span>41,000 km</span></div><div class="car-meta-item"><label>Department</label><span>Sales</span></div><div class="car-meta-item"><label>Condition</label><span>Fair</span></div></div><div class="car-rate"><div><div class="car-rate-val">$70</div><div class="car-rate-label">per day</div></div><button class="btn btn-ghost btn-sm">Details</button></div></div>
+
+          <div class="car-card"><div class="car-card-head"><div><div class="car-make">BMW X5</div><div class="car-model">2022 · Midnight Blue</div></div><span class="car-plate">TN-1005</span></div><span class="badge badge-green"><span class="avail-dot green"></span>Available</span><div class="car-meta"><div class="car-meta-item"><label>Category</label><span>SUV</span></div><div class="car-meta-item"><label>Mileage</label><span>9,800 km</span></div><div class="car-meta-item"><label>Department</label><span>Customer Svc</span></div><div class="car-meta-item"><label>Condition</label><span>Excellent</span></div></div><div class="car-rate"><div><div class="car-rate-val">$140</div><div class="car-rate-label">per day</div></div><button class="btn btn-ghost btn-sm">Details</button></div></div>
+
+          <div class="car-card"><div class="car-card-head"><div><div class="car-make">Toyota RAV4</div><div class="car-model">2023 · Pearl White</div></div><span class="car-plate">TN-1006</span></div><span class="badge badge-green"><span class="avail-dot green"></span>Available</span><div class="car-meta"><div class="car-meta-item"><label>Category</label><span>SUV</span></div><div class="car-meta-item"><label>Mileage</label><span>3,100 km</span></div><div class="car-meta-item"><label>Department</label><span>Customer Svc</span></div><div class="car-meta-item"><label>Condition</label><span>Excellent</span></div></div><div class="car-rate"><div><div class="car-rate-val">$110</div><div class="car-rate-label">per day</div></div><button class="btn btn-ghost btn-sm">Details</button></div></div>
+
+          <div class="car-card"><div class="car-card-head"><div><div class="car-make">Mercedes E-Class</div><div class="car-model">2023 · Obsidian</div></div><span class="car-plate">TN-1007</span></div><span class="badge badge-green"><span class="avail-dot green"></span>Available</span><div class="car-meta"><div class="car-meta-item"><label>Category</label><span>Luxury</span></div><div class="car-meta-item"><label>Mileage</label><span>1,200 km</span></div><div class="car-meta-item"><label>Department</label><span>Logistics</span></div><div class="car-meta-item"><label>Condition</label><span>Pristine</span></div></div><div class="car-rate"><div><div class="car-rate-val">$200</div><div class="car-rate-label">per day</div></div><button class="btn btn-ghost btn-sm">Details</button></div></div>
+
+          <div class="car-card"><div class="car-card-head"><div><div class="car-make">Audi A6</div><div class="car-model">2022 · Glacier White</div></div><span class="car-plate">TN-1008</span></div><span class="badge badge-red"><span class="avail-dot red"></span>Rented</span><div class="car-meta"><div class="car-meta-item"><label>Category</label><span>Luxury</span></div><div class="car-meta-item"><label>Mileage</label><span>14,300 km</span></div><div class="car-meta-item"><label>Department</label><span>Logistics</span></div><div class="car-meta-item"><label>Condition</label><span>Good</span></div></div><div class="car-rate"><div><div class="car-rate-val">$185</div><div class="car-rate-label">per day</div></div><button class="btn btn-ghost btn-sm">Details</button></div></div>
+
+          <div class="car-card"><div class="car-card-head"><div><div class="car-make">Ford Transit</div><div class="car-model">2021 · White</div></div><span class="car-plate">TN-1009</span></div><span class="badge badge-green"><span class="avail-dot green"></span>Available</span><div class="car-meta"><div class="car-meta-item"><label>Category</label><span>Van</span></div><div class="car-meta-item"><label>Mileage</label><span>55,000 km</span></div><div class="car-meta-item"><label>Department</label><span>Operations</span></div><div class="car-meta-item"><label>Condition</label><span>Good</span></div></div><div class="car-rate"><div><div class="car-rate-val">$90</div><div class="car-rate-label">per day</div></div><button class="btn btn-ghost btn-sm">Details</button></div></div>
+
+          <div class="car-card"><div class="car-card-head"><div><div class="car-make">VW Transporter</div><div class="car-model">2022 · Grey</div></div><span class="car-plate">TN-1010</span></div><span class="badge badge-green"><span class="avail-dot green"></span>Available</span><div class="car-meta"><div class="car-meta-item"><label>Category</label><span>Van</span></div><div class="car-meta-item"><label>Mileage</label><span>27,000 km</span></div><div class="car-meta-item"><label>Department</label><span>Sales</span></div><div class="car-meta-item"><label>Condition</label><span>Good</span></div></div><div class="car-rate"><div><div class="car-rate-val">$95</div><div class="car-rate-label">per day</div></div><button class="btn btn-ghost btn-sm">Details</button></div></div>
+        </div>
+      </section>
+
+      <!-- ══ CUSTOMERS SECTION ══════════════════════════ -->
+      <section class="section" id="section-customers">
+        <div class="page-head">
+          <div><h2>Customers</h2><p>Client profiles and rental history</p></div>
+          <button class="btn btn-primary">+ Add Customer</button>
+        </div>
+        <div class="customers-grid">
+          <div class="customer-card"><div class="customer-head"><div class="customer-avatar">JC</div><div><div class="customer-name">James Carter</div><div class="customer-email">james.carter@email.com</div></div></div><div class="customer-detail"><div class="detail-row"><span>Phone</span><span>+1-555-2001</span></div><div class="detail-row"><span>DOB</span><span>Mar 14, 1987</span></div><div class="detail-row"><span>Licence</span><span>DL-001-JC87</span></div><div class="detail-row"><span>Address</span><span>12 Oak St, Springfield</span></div><div class="detail-row"><span>Total Rentals</span><span>1 completed</span></div></div></div>
+
+          <div class="customer-card"><div class="customer-head"><div class="customer-avatar" style="background:#2980b9">MG</div><div><div class="customer-name">Maria Gonzalez</div><div class="customer-email">maria.g@email.com</div></div></div><div class="customer-detail"><div class="detail-row"><span>Phone</span><span>+1-555-2002</span></div><div class="detail-row"><span>DOB</span><span>Jun 28, 1992</span></div><div class="detail-row"><span>Licence</span><span>DL-002-MG92</span></div><div class="detail-row"><span>Address</span><span>45 Maple Ave, Riverside</span></div><div class="detail-row"><span>Total Rentals</span><span>1 completed</span></div></div></div>
+
+          <div class="customer-card"><div class="customer-head"><div class="customer-avatar" style="background:#27ae60">DK</div><div><div class="customer-name">David Kim</div><div class="customer-email">david.kim@email.com</div></div></div><div class="customer-detail"><div class="detail-row"><span>Phone</span><span>+1-555-2003</span></div><div class="detail-row"><span>DOB</span><span>Dec 1, 1980</span></div><div class="detail-row"><span>Licence</span><span>DL-003-DK80</span></div><div class="detail-row"><span>Address</span><span>7 Pine Rd, Lakewood</span></div><div class="detail-row"><span>Total Rentals</span><span>1 completed</span></div></div></div>
+
+          <div class="customer-card"><div class="customer-head"><div class="customer-avatar" style="background:#8e44ad">SD</div><div><div class="customer-name">Sophie Dubois</div><div class="customer-email">sophie.dubois@email.com</div></div></div><div class="customer-detail"><div class="detail-row"><span>Phone</span><span>+1-555-2004</span></div><div class="detail-row"><span>DOB</span><span>Sep 19, 1995</span></div><div class="detail-row"><span>Licence</span><span>DL-004-SD95</span></div><div class="detail-row"><span>Address</span><span>88 Cedar Blvd, Hilltop</span></div><div class="detail-row"><span>Total Rentals</span><span>1 confirmed</span></div></div></div>
+
+          <div class="customer-card"><div class="customer-head"><div class="customer-avatar" style="background:#16a085">CM</div><div><div class="customer-name">Carlos Mendez</div><div class="customer-email">carlos.m@email.com</div></div></div><div class="customer-detail"><div class="detail-row"><span>Phone</span><span>+1-555-2005</span></div><div class="detail-row"><span>DOB</span><span>May 7, 1983</span></div><div class="detail-row"><span>Licence</span><span>DL-005-CM83</span></div><div class="detail-row"><span>Address</span><span>3 Birch Lane, Westfield</span></div><div class="detail-row"><span>Total Rentals</span><span>1 confirmed</span></div></div></div>
+
+          <div class="customer-card"><div class="customer-head"><div class="customer-avatar" style="background:#c0392b">AR</div><div><div class="customer-name">Aisha Rahman</div><div class="customer-email">aisha.r@email.com</div></div></div><div class="customer-detail"><div class="detail-row"><span>Phone</span><span>+1-555-2006</span></div><div class="detail-row"><span>DOB</span><span>Feb 22, 1998</span></div><div class="detail-row"><span>Licence</span><span>DL-006-AR98</span></div><div class="detail-row"><span>Address</span><span>21 Elm Close, Northgate</span></div><div class="detail-row"><span>Total Rentals</span><span>1 active</span></div></div></div>
+
+          <div class="customer-card"><div class="customer-head"><div class="customer-avatar" style="background:#d35400">PM</div><div><div class="customer-name">Patrick Murphy</div><div class="customer-email">p.murphy@email.com</div></div></div><div class="customer-detail"><div class="detail-row"><span>Phone</span><span>+1-555-2007</span></div><div class="detail-row"><span>DOB</span><span>Oct 30, 1975</span></div><div class="detail-row"><span>Licence</span><span>DL-007-PM75</span></div><div class="detail-row"><span>Address</span><span>56 Walnut Dr, Eastport</span></div><div class="detail-row"><span>Total Rentals</span><span>1 pending</span></div></div></div>
+
+          <div class="customer-card"><div class="customer-head"><div class="customer-avatar" style="background:#2c3e50">YT</div><div><div class="customer-name">Yuki Tanaka</div><div class="customer-email">yuki.t@email.com</div></div></div><div class="customer-detail"><div class="detail-row"><span>Phone</span><span>+1-555-2008</span></div><div class="detail-row"><span>DOB</span><span>Aug 11, 1990</span></div><div class="detail-row"><span>Licence</span><span>DL-008-YT90</span></div><div class="detail-row"><span>Address</span><span>9 Ash Court, Bayside</span></div><div class="detail-row"><span>Total Rentals</span><span>1 pending</span></div></div></div>
+        </div>
+      </section>
+
+      <!-- ══ AGENTS SECTION ════════════════════════════ -->
+      <section class="section" id="section-agents">
+        <div class="page-head">
+          <div><h2>Agents</h2><p>Portal users and their activity</p></div>
+          <button class="btn btn-primary">+ Add Agent</button>
+        </div>
+        <div class="agents-grid">
+          <div class="agent-profile-card"><div class="profile-avatar">SO</div><div class="profile-name">Sarah Ops</div><div class="profile-email">sarah@carrental.com</div><div class="profile-dept">Operations</div><div class="profile-stats"><div class="profile-stat"><div class="profile-stat-val">3</div><div class="profile-stat-label">Bookings</div></div><div class="profile-stat"><div class="profile-stat-val">Active</div><div class="profile-stat-label">Status</div></div></div></div>
+
+          <div class="agent-profile-card"><div class="profile-avatar" style="background:#2980b9">JS</div><div class="profile-name">John Sales</div><div class="profile-email">john@carrental.com</div><div class="profile-dept">Sales</div><div class="profile-stats"><div class="profile-stat"><div class="profile-stat-val">2</div><div class="profile-stat-label">Bookings</div></div><div class="profile-stat"><div class="profile-stat-val">Active</div><div class="profile-stat-label">Status</div></div></div></div>
+
+          <div class="agent-profile-card"><div class="profile-avatar" style="background:#27ae60">LC</div><div class="profile-name">Linda CS</div><div class="profile-email">linda@carrental.com</div><div class="profile-dept">Customer Service</div><div class="profile-stats"><div class="profile-stat"><div class="profile-stat-val">2</div><div class="profile-stat-label">Bookings</div></div><div class="profile-stat"><div class="profile-stat-val">Active</div><div class="profile-stat-label">Status</div></div></div></div>
+
+          <div class="agent-profile-card"><div class="profile-avatar" style="background:#8e44ad">ML</div><div class="profile-name">Mike Log</div><div class="profile-email">mike@carrental.com</div><div class="profile-dept">Logistics</div><div class="profile-stats"><div class="profile-stat"><div class="profile-stat-val">1</div><div class="profile-stat-label">Bookings</div></div><div class="profile-stat"><div class="profile-stat-val">Active</div><div class="profile-stat-label">Status</div></div></div></div>
+
+          <div class="agent-profile-card"><div class="profile-avatar" style="background:#16a085">EO</div><div class="profile-name">Emma Ops2</div><div class="profile-email">emma@carrental.com</div><div class="profile-dept">Operations</div><div class="profile-stats"><div class="profile-stat"><div class="profile-stat-val">1</div><div class="profile-stat-label">Bookings</div></div><div class="profile-stat"><div class="profile-stat-val">Active</div><div class="profile-stat-label">Status</div></div></div></div>
+        </div>
+      </section>
+
+      <!-- ══ DEPARTMENTS SECTION ═══════════════════════ -->
+      <section class="section" id="section-departments">
+        <div class="page-head">
+          <div><h2>Departments</h2><p>Branch locations and team structure</p></div>
+          <button class="btn btn-primary">+ Add Department</button>
+        </div>
+        <div class="dept-grid">
+          <div class="dept-card"><div class="dept-card-head"><div><div class="dept-name">Operations</div><div class="dept-location">📍 Main Branch — Downtown</div></div><div class="dept-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg></div></div><div style="font-size:.8rem;color:var(--muted)">+1-555-0101</div><div class="dept-stats"><div><div class="dept-stat-val">2</div><div class="dept-stat-label">Agents</div></div><div><div class="dept-stat-val">3</div><div class="dept-stat-label">Cars</div></div><div><div class="dept-stat-val">4</div><div class="dept-stat-label">Bookings</div></div></div></div>
+
+          <div class="dept-card"><div class="dept-card-head"><div><div class="dept-name">Sales</div><div class="dept-location">📍 Airport Branch</div></div><div class="dept-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg></div></div><div style="font-size:.8rem;color:var(--muted)">+1-555-0102</div><div class="dept-stats"><div><div class="dept-stat-val">1</div><div class="dept-stat-label">Agents</div></div><div><div class="dept-stat-val">3</div><div class="dept-stat-label">Cars</div></div><div><div class="dept-stat-val">2</div><div class="dept-stat-label">Bookings</div></div></div></div>
+
+          <div class="dept-card"><div class="dept-card-head"><div><div class="dept-name">Customer Service</div><div class="dept-location">📍 North Side Office</div></div><div class="dept-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg></div></div><div style="font-size:.8rem;color:var(--muted)">+1-555-0103</div><div class="dept-stats"><div><div class="dept-stat-val">1</div><div class="dept-stat-label">Agents</div></div><div><div class="dept-stat-val">2</div><div class="dept-stat-label">Cars</div></div><div><div class="dept-stat-val">2</div><div class="dept-stat-label">Bookings</div></div></div></div>
+
+          <div class="dept-card"><div class="dept-card-head"><div><div class="dept-name">Logistics</div><div class="dept-location">📍 South Depot</div></div><div class="dept-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg></div></div><div style="font-size:.8rem;color:var(--muted)">+1-555-0104</div><div class="dept-stats"><div><div class="dept-stat-val">1</div><div class="dept-stat-label">Agents</div></div><div><div class="dept-stat-val">2</div><div class="dept-stat-label">Cars</div></div><div><div class="dept-stat-val">2</div><div class="dept-stat-label">Bookings</div></div></div></div>
+        </div>
+      </section>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<script>
+  // ── Date ─────────────────────────────────────────────
+  document.getElementById('topbarDate').textContent =
+    new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+
+  // ── Navigation ────────────────────────────────────────
+  const sectionMeta = {
+    dashboard:   {title:'Dashboard',   sub:'Welcome back'},
+    bookings:    {title:'Bookings',    sub:'All rental bookings'},
+    cars:        {title:'Fleet',       sub:'Available vehicles & conditions'},
+    customers:   {title:'Customers',   sub:'Client profiles & rental history'},
+    agents:      {title:'Agents',      sub:'Portal users & activity'},
+    departments: {title:'Departments', sub:'Branch locations & teams'},
+  };
+
+  function switchSection(name) {
+    document.querySelectorAll('.nav-item').forEach(el => {
+      el.classList.toggle('active', el.dataset.section === name);
+    });
+    document.querySelectorAll('.section').forEach(el => {
+      el.classList.toggle('active', el.id === 'section-' + name);
+    });
+    const meta = sectionMeta[name] || {};
+    document.getElementById('topbarTitle').textContent = meta.title || name;
+    document.getElementById('topbarSub').textContent   = meta.sub   || '';
+  }
+
+  document.querySelectorAll('.nav-item[data-section]').forEach(item => {
+    item.addEventListener('click', () => switchSection(item.dataset.section));
+  });
+
+  // ── Charts ────────────────────────────────────────────
+  const chartDefaults = {
+    color: 'rgba(240,237,232,0.5)',
+    font: { family: "'DM Sans', sans-serif", size: 11 }
+  };
+  Chart.defaults.color = chartDefaults.color;
+  Chart.defaults.font  = chartDefaults.font;
+
+  // Revenue bar chart
+  new Chart(document.getElementById('revenueChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Dec','Jan','Feb','Mar','Apr','May'],
+      datasets: [{
+        label: 'Revenue ($)',
+        data: [1200, 1850, 980, 2100, 1560, 2741],
+        backgroundColor: ctx => {
+          const g = ctx.chart.ctx.createLinearGradient(0,0,0,200);
+          g.addColorStop(0,'rgba(223,100,28,0.8)');
+          g.addColorStop(1,'rgba(223,100,28,0.15)');
+          return g;
+        },
+        borderColor: 'rgba(223,100,28,1)',
+        borderWidth: 1,
+        borderRadius: 4,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { color: 'rgba(255,255,255,0.05)' }, border: { display: false } },
+        y: { grid: { color: 'rgba(255,255,255,0.05)' }, border: { display: false },
+             ticks: { callback: v => '$'+v } }
+      }
+    }
+  });
+
+  // Status doughnut chart
+  new Chart(document.getElementById('statusChart'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Completed','Confirmed','Active','Pending'],
+      datasets: [{
+        data: [3, 2, 1, 2],
+        backgroundColor: [
+          'rgba(39,174,96,0.8)',
+          'rgba(223,100,28,0.8)',
+          'rgba(41,128,185,0.8)',
+          'rgba(243,156,18,0.8)',
+        ],
+        borderColor: '#111',
+        borderWidth: 2,
+        hoverOffset: 6,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      cutout: '68%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { padding: 14, boxWidth: 10, borderRadius: 3 }
+        }
+      }
+    }
+  });
+</script>
+</body>
+</html>

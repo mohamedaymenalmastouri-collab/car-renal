@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel — Car Rental</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="Admin.css"/>
+    
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+       <!-- Navigation Menu -->
+       <nav style="padding:20px;">
+         <h2 style="font-family:'Bebas Neue'; color:var(--red);">Admin Panel</h2>
+         <div style="margin-top:20px; cursor:pointer;" onclick="showSection('overview')">Overview</div>
+         <div style="margin-top:10px; cursor:pointer;" onclick="showSection('customers')">Customers</div>
+       </nav>
+    </aside>
+
+    <main class="main">
+      <div class="content" id="sec-overview">
+        <h1 style="font-family:'Bebas Neue';">System Overview</h1>
+        <div id="stats">Loading stats...</div>
+      </div>
+
+      <div class="content" id="sec-customers" style="display:none;">
+        <h1 style="font-family:'Bebas Neue';">Manage Customers</h1>
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="customerTable"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Navigation Logic
+    function showSection(id) {
+      document.querySelectorAll('.content').forEach(s => s.style.display = 'none');
+      document.getElementById('sec-' + id).style.display = 'block';
+    }
+
+    // Backend Communication
+    async function fetchData() {
+      const fd = new FormData();
+      fd.append('action', 'get_data');
+      
+      const res = await fetch('admin_actions.php', { method: 'POST', body: fd });
+      const data = await res.json();
+      
+      if(data.ok) {
+        renderCustomers(data.customers);
+      }
+    }
+
+    function renderCustomers(list) {
+      const tbody = document.getElementById('customerTable');
+      tbody.innerHTML = list.map(c => `
+        <tr>
+          <td>#${c.id}</td>
+          <td>${c.first_name} ${c.last_name}</td>
+          <td><span class="badge ${c.is_blocked ? 'badge-red' : 'badge-green'}">${c.is_blocked ? 'Blocked' : 'Active'}</span></td>
+          <td><button class="btn btn-primary">Manage</button></td>
+        </tr>
+      `).join('');
+    }
+
+    window.onload = fetchData;
+  </script>
+</body>
+</html>
